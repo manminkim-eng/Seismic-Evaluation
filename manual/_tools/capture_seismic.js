@@ -7,7 +7,7 @@ const VW=1440,VH=900,DSF=1.25,PORT=8897;
    예제 B = 단독주택 목구조 1층 120㎡ · 높이 6.0 · 처마 4.5 · 기둥 사이 4.8 · 2026-10-14                 → 의무(제9호) · 내진Ⅱ등급
    예제 C = 사무소 RC 라멘조 5층 9,800㎡ · 높이 18 · 처마 18 · 기둥 사이 8.4 · 1995-05-02 신청           → 의무 없음(당시 6층 · 10만㎡) */
 const FREEZE=`(()=>{const T=new Date(2026,9,14,10,0,0).getTime();const D=Date;class F extends D{constructor(...a){if(a.length)super(...a);else super(T);}static now(){return T;}}window.Date=F;window.alert=()=>{};window.confirm=()=>true;try{localStorage.clear();}catch(e){}})()`;
-const HIDE='#toast,.toast,#pwa-install-banner,.pwa-banner,#installBanner{display:none!important}.judge-right{position:static!important;max-height:none!important;overflow:visible!important}';
+const HIDE='.mm-hdr{position:static!important}#toast,.toast,#pwa-install-banner,.pwa-banner,#installBanner{display:none!important}.judge-right{position:static!important;max-height:none!important;overflow:visible!important}';
 const HELP=`window.__vis=e=>e&&e.getClientRects().length>0;
 window.__find=sel=>{if(sel.startsWith('up:')){const [a,b]=sel.slice(3).split('|');const e=[...document.querySelectorAll(a)].find(__vis);return e?e.closest(b):null;}
  if(sel.startsWith('nth:')){const [q,i]=sel.slice(4).split('|');return [...document.querySelectorAll(q)].filter(__vis)[+i]||null;}
