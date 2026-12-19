@@ -9,7 +9,8 @@ const VW=1440,VH=900,DSF=1.25,PORT=8897;
 const FREEZE=`(()=>{const T=new Date(2026,9,14,10,0,0).getTime();const D=Date;class F extends D{constructor(...a){if(a.length)super(...a);else super(T);}static now(){return T;}}window.Date=F;window.alert=()=>{};window.confirm=()=>true;try{localStorage.clear();}catch(e){}})()`;
 const HIDE='.mm-hdr{position:static!important}#toast,.toast,#pwa-install-banner,.pwa-banner,#installBanner{display:none!important}.judge-right{position:static!important;max-height:none!important;overflow:visible!important}';
 const HELP=`window.__vis=e=>e&&e.getClientRects().length>0;
-window.__find=sel=>{if(sel.startsWith('up:')){const [a,b]=sel.slice(3).split('|');const e=[...document.querySelectorAll(a)].find(__vis);return e?e.closest(b):null;}
+window.__find=sel=>{if(sel.startsWith('box:')){const es=[...document.querySelectorAll(sel.slice(4))].filter(__vis);if(!es.length)return null;const rs=es.map(e=>e.getBoundingClientRect());const l=Math.min(...rs.map(r=>r.left)),t=Math.min(...rs.map(r=>r.top)),R=Math.max(...rs.map(r=>r.right)),B=Math.max(...rs.map(r=>r.bottom));return {getBoundingClientRect:()=>({left:l,top:t,width:R-l,height:B-t})};}   /* 2026-12-19 MM-FAB 가 단추를 각각 고정 배치해 #fab-group 상자가 0 — 단추들을 합친 상자 */
+ if(sel.startsWith('up:')){const [a,b]=sel.slice(3).split('|');const e=[...document.querySelectorAll(a)].find(__vis);return e?e.closest(b):null;}
  if(sel.startsWith('nth:')){const [q,i]=sel.slice(4).split('|');return [...document.querySelectorAll(q)].filter(__vis)[+i]||null;}
  for(const s of sel.split(',')){const e=[...document.querySelectorAll(s)].find(__vis);if(e)return e;}return null;};
 window.__sv=(id,v)=>{const e=document.getElementById(id);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));};
@@ -28,7 +29,7 @@ window.__ex=()=>{const d=G;if(!d)return null;return {date:d.date,era:d.era.id,er
  hits:d.clauses.filter(c=>c.hit).map(c=>c.code),clauses:d.clauses.map(c=>[c.law,c.txt,c.hit]),
  verdict:document.getElementById('verdictArea').innerText.replace(/\\s+/g,' ').trim(),sum:[...document.querySelectorAll('.sum-bar .sum-item')].map(e=>e.textContent.trim())};};`;
 const SHOTS=[
- {id:'s01_overview',pre:"__run('A')",clip:'viewport',m:[['.tab-bar-inner','작업 탭 · 매뉴얼'],['.sum-bar','요약 스트립'],['up:#a4ProjName|.card','공사 정보(A4 표제)'],['up:#permitDate|.card','기준일(건축허가 신청일)'],['up:#structType|.card','건물 정보'],['#verdictArea','판정 결과'],['#gradeRow','적용 시점 · 내진등급 · 성능목표'],['#fab-group','초기화 · 관련법규']]},
+ {id:'s01_overview',pre:"__run('A')",clip:'viewport',m:[['.tab-bar-inner','작업 탭 · 매뉴얼'],['.sum-bar','요약 스트립'],['up:#a4ProjName|.card','공사 정보(A4 표제)'],['up:#permitDate|.card','기준일(건축허가 신청일)'],['up:#structType|.card','건물 정보'],['#verdictArea','판정 결과'],['#gradeRow','적용 시점 · 내진등급 · 성능목표'],['box:#fab-group > .help-fab','초기화 · 관련법규']]},
  {id:'s02_tabs',clip:'.hdr-shell',m:[['nth:.tab-bar-inner .tb|0','판정'],['nth:.tab-bar-inner .tb|1','A4 결과서'],['nth:.tab-bar-inner .tb|2','법조문'],['nth:.tab-bar-inner .tb|3','연혁'],['nth:.tab-bar-inner .tb|4','기준표'],['.tb-manual','매뉴얼'],['.hdr-right','근거 · 시행일']]},
  {id:'s03_date',clip:'up:#permitDate|.card',m:[['#permitDate','건축허가 · 대수선허가 신청일'],['#eraHint','적용 시점 · 근거 조문']]},
  {id:'s04_bldg',clip:'up:#structType|.card',m:[['up:#structType|.form-group','구조형식'],['up:#buildingUse|.form-group','건축물 용도'],['up:#floorInput|.form-group','지상 층수'],['#areaInput','연면적'],['#impSel','중요도(별표 11)'],['up:#heightInput|.form-group','높이'],['up:#eavesInput|.form-group','처마높이'],['up:#spanInput|.form-group','기둥 사이 최대 거리'],['up:#specialSel|.form-group','특수구조'],['.se-checks','그 밖의 조건 4종']]},
